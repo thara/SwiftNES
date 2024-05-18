@@ -19,8 +19,6 @@ public final class NES {
     public static let height = 240
     public static let width = 256
 
-    /* var nestest: NESTest */
-
     var lineBuffer = LineBuffer()
 
     let samplingFrequency: UInt = 1_789_772
@@ -36,8 +34,6 @@ public final class NES {
 
         let apu = APU(sampleRate: samplingFrequency / downSamplingRate, framePeriod: 7458)
         self.apu = APUPort(apu: apu)
-
-        /* nestest = NESTest(interruptLine: interruptLine) */
     }
 
     /* public func runFrame() { */

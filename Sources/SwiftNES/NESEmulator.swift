@@ -4,10 +4,13 @@ public struct NESEmulator {
     var lineRenderer: LineRenderer
     var audioBuffer: AudioBuffer
 
+    var nestest: NESTest
+
     public init(withRenderer renderer: LineRenderer, withAudio audioBuffer: AudioBuffer) {
         self.nes = NES()
         self.lineRenderer = renderer
         self.audioBuffer = audioBuffer
+        self.nestest = NESTest()
     }
 
     public mutating func runFrame() {

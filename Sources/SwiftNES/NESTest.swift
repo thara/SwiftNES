@@ -1,75 +1,69 @@
 import Foundation
 
-/* struct NESTest { */
-/*     let interruptLine: InterruptLine */
+struct NESTest {
+    var cpu: CPU! = nil
+    var enabled: Bool = false
 
-/*     var cpu: CPU! = nil */
-/*     var enabled: Bool = false */
+    var machineCode: String = ""
+    var assemblyCode: String = ""
 
-/*     var machineCode: String = "" */
-/*     var assemblyCode: String = "" */
+    mutating func before(nes: NES, emu: NESEmulator) {
+        enabled = !nes.interruptLine.interrupted
+        if enabled {
+            (machineCode, assemblyCode) = Disassembler.disassemble(nes: nes, emu: emu)
+            self.cpu = nes.cpu
+        }
+    }
 
-/*     init(interruptLine: InterruptLine) { */
-/*         self.interruptLine = interruptLine */
-/*     } */
+    func print(ppu: PPU, cycles: UInt) {
+        if enabled {
+            let cpuState = "\(machineCode.padding(9))\(assemblyCode.padding(33))\(cpu!.description)"
+            let ppuState = String(format: "%3d,%3d", ppu.scan.dot, ppu.scan.line)
+            let log = "\(cpu.PC.hex4)  \(cpuState) PPU:\(ppuState) CYC:\(cycles)"
+            Swift.print(log)
+        }
+    }
+}
 
-/*     mutating func before(nes: NES) { */
-/*         enabled = !interruptLine.interrupted */
-/*         if enabled { */
-/*             (machineCode, assemblyCode) = Disassembler.disassemble(emu: nes) */
-/*             self.cpu = nes.cpu */
-/*         } */
-/*     } */
+#if nestest
+    public func nestest(romPath: String) throws {
+        let cartridge = try Cartridge(file: try NESFile(path: romPath))
 
-/*     func print(ppu: PPU, cycles: UInt) { */
-/*         if enabled { */
-/*             let cpuState = "\(machineCode.padding(9))\(assemblyCode.padding(33))\(cpu!.description)" */
-/*             let ppuState = String(format: "%3d,%3d", ppu.scan.dot, ppu.scan.line) */
-/*             let log = "\(cpu.PC.hex4)  \(cpuState) PPU:\(ppuState) CYC:\(cycles)" */
-/*             Swift.print(log) */
-/*         } */
-/*     } */
-/* } */
+        let renderer = DummyLineRenderer()
+        let audioBuffer = DummyAudioBuffer()
 
-/* #if nestest */
-/*     public func nestest(romPath: String) throws { */
-/*         let cartridge = try Cartridge(file: try NESFile(path: romPath)) */
+        var emu = NESEmulator(withRenderer: renderer, withAudio: audioBuffer)
+        emu.insert(cartridge: cartridge)
 
-/*         let renderer = DummyLineRenderer() */
-/*         let audioBuffer = DummyAudioBuffer() */
+        while true {
+            emu.step()
+            if 26554 < emu.cpu.cycles {
+                break
+            }
+        }
+    }
+#endif
 
-/*         let nes = NES(withRenderer: renderer, withAudio: audioBuffer) */
-/*         nes.insert(cartridge: cartridge) */
+extension String {
+    fileprivate func padding(_ length: Int) -> String {
+        return padding(toLength: length, withPad: " ", startingAt: 0)
+    }
+}
 
-/*         while true { */
-/*             nes.step() */
-/*             if 26554 < nes.cpu.cycles { */
-/*                 break */
-/*             } */
-/*         } */
-/*     } */
-/* #endif */
+extension CPU: CustomStringConvertible {
+    var description: String {
+        return "A:\(A.hex2) X:\(X.hex2) Y:\(Y.hex2) P:\(P.rawValue.hex2) SP:\(S.hex2)"
+    }
+}
 
-/* extension String { */
-/*     fileprivate func padding(_ length: Int) -> String { */
-/*         return padding(toLength: length, withPad: " ", startingAt: 0) */
-/*     } */
-/* } */
+struct DummyLineRenderer: LineRenderer {
+    func newLine(at: Int, by: inout LineBuffer) {
+        // NOP
+    }
+}
 
-/* extension CPU: CustomStringConvertible { */
-/*     var description: String { */
-/*         return "A:\(A.hex2) X:\(X.hex2) Y:\(Y.hex2) P:\(P.rawValue.hex2) SP:\(S.hex2)" */
-/*     } */
-/* } */
-
-/* struct DummyLineRenderer: LineRenderer { */
-/*     func newLine(at: Int, by: inout LineBuffer) { */
-/*         // NOP */
-/*     } */
-/* } */
-
-/* struct DummyAudioBuffer: AudioBuffer { */
-/*     func write(_ sample: Float) { */
-/*         // NOP */
-/*     } */
-/* } */
+struct DummyAudioBuffer: AudioBuffer {
+    func write(_ sample: Float) {
+        // NOP
+    }
+}
