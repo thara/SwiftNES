@@ -69,3 +69,48 @@ extension CPU.Status {
         }
     }
 }
+
+struct CPUInstruction {
+    var mnemonic: Mnemonic
+    var addressingMode: AddressingMode
+}
+
+// http://wiki.nesdev.com/w/index.php/CPU_addressing_modes
+enum AddressingMode {
+    case implicit
+    case accumulator
+    case immediate
+    case zeroPage, zeroPageX, zeroPageY
+    case absolute
+    case absoluteX(penalty: Bool)
+    case absoluteY(penalty: Bool)
+    case relative
+    case indirect, indexedIndirect, indirectIndexed
+}
+
+enum Mnemonic {
+    // Load/Store Operations
+    case LDA, LDX, LDY, STA, STX, STY
+    // Register Operations
+    case TAX, TSX, TAY, TXA, TXS, TYA
+    // Stack instructions
+    case PHA, PHP, PLA, PLP
+    // Logical instructions
+    case AND, EOR, ORA, BIT
+    // Arithmetic instructions
+    case ADC, SBC, CMP, CPX, CPY
+    // Increment/Decrement instructions
+    case INC, INX, INY, DEC, DEX, DEY
+    // Shift instructions
+    case ASL, LSR, ROL, ROR
+    // Jump instructions
+    case JMP, JSR, RTS, RTI
+    // Branch instructions
+    case BCC, BCS, BEQ, BMI, BNE, BPL, BVC, BVS
+    // Flag control instructions
+    case CLC, CLD, CLI, CLV, SEC, SED, SEI
+    // Misc
+    case BRK, NOP
+    // Unofficial
+    case LAX, SAX, DCP, ISB, SLO, RLA, SRE, RRA
+}

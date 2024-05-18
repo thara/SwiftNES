@@ -1,16 +1,3 @@
-// http://wiki.nesdev.com/w/index.php/CPU_addressing_modes
-enum AddressingMode {
-    case implicit
-    case accumulator
-    case immediate
-    case zeroPage, zeroPageX, zeroPageY
-    case absolute
-    case absoluteX(penalty: Bool)
-    case absoluteY(penalty: Bool)
-    case relative
-    case indirect, indexedIndirect, indirectIndexed
-}
-
 extension CPUEmulator {
     // swiftlint:disable cyclomatic_complexity
     func getOperand(by addressingMode: AddressingMode) -> Operand {
