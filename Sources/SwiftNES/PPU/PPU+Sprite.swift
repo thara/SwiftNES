@@ -22,7 +22,7 @@ extension PPU {
 
             var n = 0
             for i in 0..<spriteCount {
-                let y = primaryOAM[i*4]
+                let y = primaryOAM[i * 4]
                 let row = scan.line &- Int(y)
                 guard 0 <= row && row < spriteSize else {
                     continue
@@ -31,9 +31,9 @@ extension PPU {
                     spriteZeroOnLine = true
                 }
                 secondaryOAM[n] = y
-                secondaryOAM[n+1] = primaryOAM[i*4 &+ 1]
-                secondaryOAM[n+2] = primaryOAM[i*4 &+ 2]
-                secondaryOAM[n+3] = primaryOAM[i*4 &+ 3]
+                secondaryOAM[n + 1] = primaryOAM[i * 4 &+ 1]
+                secondaryOAM[n + 2] = primaryOAM[i * 4 &+ 2]
+                secondaryOAM[n + 3] = primaryOAM[i * 4 &+ 3]
                 n += 4
 
                 if spriteLimit <= n && registers.renderingEnabled {

@@ -569,6 +569,7 @@ public protocol AudioBuffer {
     func write(_ sample: Float)
 }
 
-protocol DMCMemoryReader: AnyObject {
+protocol DMCMemoryReader {
     func readDMC(at address: UInt16) -> UInt8
 }
+// swiftlint:enable file_length cyclomatic_complexity

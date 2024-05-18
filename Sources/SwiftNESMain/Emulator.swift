@@ -7,7 +7,7 @@ let screenHeight = 224
 
 final class Emulator {
 
-    private let nes: NES
+    private var nes: NESEmulator
 
     private let window: SDLWindow
     private let windowTitle: String
@@ -55,12 +55,10 @@ final class Emulator {
 
         audioBuffer = SDLAudioBuffer(sampleRate: 44100, channels: 1, bufferSize: 4096)
 
-        nes = NES(withRenderer: frameRenderer, withAudio: audioBuffer)
+        nes = NESEmulator(withRenderer: frameRenderer, withAudio: audioBuffer)
         nes.connect(controller1: controller.nesController, controller2: nil)
 
         event = SDL_Event()
-
-        // audioBuffer = SDLAudioBuffer(sampleRate: 96000, channels: 2, bufferSize: 4096)
     }
 
     deinit {
