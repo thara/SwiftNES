@@ -1518,7 +1518,6 @@ class InstructionSpec: QuickSpec {
     }
 }
 
-
 extension CPUEmulator {
     fileprivate func step(interruptLine: InterruptLine) -> UInt {
         let before = cpu.cycles

@@ -51,7 +51,6 @@ class CPUEmulatorSpec: QuickSpec {
             }
         }
 
-
         describe("stack") {
 
             it("push data, and pull the same") {
@@ -79,7 +78,7 @@ class CPUEmulatorSpec: QuickSpec {
     }
 }
 
-class CPUEmulatorStub : CPUEmulator {
+class CPUEmulatorStub: CPUEmulator {
     var cpu = CPU()
     var mem = [UInt8](repeating: 0x00, count: 65536)
 

@@ -16,7 +16,7 @@ let package = Package(
 
         .package(url: "https://github.com/kylef/Commander.git", from: "0.9.0"),
 
-        .package(url: "https://github.com/apple/swift-format.git", .branch("swift-5.4-branch")),
+        .package(url: "https://github.com/apple/swift-format.git", from: "510.1.0"),
     ],
     targets: [
         .target(name: "SwiftNES"),

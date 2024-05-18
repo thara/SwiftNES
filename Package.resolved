@@ -51,17 +51,26 @@
         "repositoryURL": "https://github.com/apple/swift-argument-parser.git",
         "state": {
           "branch": null,
-          "revision": "986d191f94cec88f6350056da59c2e59e83d1229",
-          "version": "0.4.3"
+          "revision": "46989693916f56d1186bd59ac15124caef896560",
+          "version": "1.3.1"
+        }
+      },
+      {
+        "package": "cmark-gfm",
+        "repositoryURL": "https://github.com/apple/swift-cmark.git",
+        "state": {
+          "branch": null,
+          "revision": "f218e5d7691f78b55bfa39b367763f4612486c35",
+          "version": "0.3.0"
         }
       },
       {
         "package": "swift-format",
         "repositoryURL": "https://github.com/apple/swift-format.git",
         "state": {
-          "branch": "swift-5.4-branch",
-          "revision": "9c15831b798d767c9af0927a931de5d557004936",
-          "version": null
+          "branch": null,
+          "revision": "7996ac678197d293f6c088a1e74bb778b4e10139",
+          "version": "510.1.0"
         }
       },
       {
@@ -74,12 +83,21 @@
         }
       },
       {
-        "package": "SwiftSyntax",
+        "package": "swift-markdown",
+        "repositoryURL": "https://github.com/apple/swift-markdown.git",
+        "state": {
+          "branch": null,
+          "revision": "e4f95e2dc23097a1a9a1dfdfe3fe3ee44de77378",
+          "version": "0.3.0"
+        }
+      },
+      {
+        "package": "swift-syntax",
         "repositoryURL": "https://github.com/apple/swift-syntax",
         "state": {
           "branch": null,
-          "revision": "2fff9fc25cdc059379b6bd309377cfab45d8520c",
-          "version": "0.50400.0"
+          "revision": "303e5c5c36d6a558407d364878df131c3546fad8",
+          "version": "510.0.2"
         }
       },
       {
